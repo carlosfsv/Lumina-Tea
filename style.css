@@ -1,0 +1,512 @@
+:root {
+    /* Color Palette */
+    --azure-blue: #7199c0;
+    --mint-green: #a5d8c3;
+    --soft-orange: #fcd5ce;
+    --soft-yellow: #fdf5c9;
+    --soft-red: #fbb4a5;
+    
+    --bg-main: #f0f4f8;
+    --bg-card: #ffffff;
+    
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --text-overlay: #f8fafc;
+    
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    
+    /* Glassmorphism & Shadows */
+    --shadow-soft: 0 4px 20px rgba(113, 153, 192, 0.12);
+    --shadow-nav: 0 -4px 20px rgba(0, 0, 0, 0.05);
+    --border-radius-card: 20px;
+    --border-radius-pill: 50px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: #e2e8f0; /* Desktop background */
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Presentation Setup */
+.presentation-wrapper {
+    perspective: 1000px;
+}
+
+.android-device {
+    width: 390px;
+    height: 844px; /* Typical Android/Modern Aspect Ratio */
+    background: var(--bg-main);
+    border-radius: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 
+                inset 0 0 0 8px #1a1a1a, /* Simulated bezel */
+                inset 0 0 0 10px #333;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Android Status Bar */
+.status-bar {
+    height: 44px;
+    background: var(--azure-blue);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.status-icons {
+    display: flex;
+    gap: 8px;
+}
+
+.status-icons .icon-small {
+    width: 16px;
+    height: 16px;
+}
+
+/* App Content Area */
+.app-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--bg-main);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hide scrollbar for cleaner UI */
+.app-content::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+/* Android Bottom Navigation */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,0.4);
+    padding: 12px 0;
+    box-shadow: var(--shadow-nav);
+    z-index: 10;
+    position: relative;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    flex: 1;
+}
+
+.nav-icon-container {
+    padding: 6px 16px;
+    border-radius: 16px;
+    transition: background 0.3s ease;
+}
+
+.nav-item.active {
+    color: var(--azure-blue);
+}
+
+.nav-item.active .nav-icon-container {
+    background: rgba(113, 153, 192, 0.15); /* Very soft blue background for active */
+}
+
+/* Gesture Bar */
+.gesture-bar {
+    background: rgba(255, 255, 255, 0.9);
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gesture-line {
+    width: 120px;
+    height: 4px;
+    background-color: var(--text-main);
+    border-radius: 10px;
+    opacity: 0.8;
+}
+
+/* --- Common UI Components --- */
+.screen {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+    flex-direction: column;
+    padding-bottom: 80px; /* Space for FAB */
+    position: relative;
+    min-height: 100%;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+    background: var(--azure-blue);
+    padding: 30px 24px 80px 24px; /* Extended bottom padding for overlap effect */
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.overlap-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-card);
+    padding: 20px;
+    margin: -50px 20px 20px 20px; /* Overlaps the header */
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: 2;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 24px 20px 12px 20px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 20px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0 20px;
+}
+
+/* Base Card */
+.card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease;
+}
+.card:active {
+    transform: scale(0.97);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+.card-icon svg { width: 24px; height: 24px; }
+
+/* Themes */
+.theme-green { background: var(--mint-green); }
+.theme-blue { background: #dceaf5; }
+.theme-orange { background: var(--soft-orange); }
+
+/* --- Specific Screens --- */
+/* Dashboard */
+.mood-tracker {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+.mood-btn {
+    background: none;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    filter: grayscale(0.5);
+    opacity: 0.7;
+}
+.mood-btn:hover, .mood-btn.active {
+    transform: scale(1.2);
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+.timeline {
+    padding: 0 20px;
+    margin-top: 20px;
+    position: relative;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 45px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: rgba(113, 153, 192, 0.2);
+    z-index: 1;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-time {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    width: 50px;
+    text-align: right;
+    margin-right: 16px;
+}
+
+.timeline-icon-wrap {
+    width: 40px;
+    height: 40px;
+    background: var(--mint-green);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 16px;
+    color: var(--text-main);
+}
+
+.timeline-icon-wrap svg { width: 20px; height: 20px; }
+
+.timeline-content {
+    flex: 1;
+    font-weight: 600;
+}
+
+.timeline-checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--azure-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: transparent;
+}
+.timeline-item.done .timeline-checkbox {
+    background: var(--azure-blue);
+    color: white;
+}
+.timeline-item.done .timeline-checkbox svg { width: 14px; height: 14px; }
+
+/* FAB Android */
+.fab-container {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 50;
+    padding: 0 20px;
+}
+.fab {
+    background: var(--azure-blue);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-pill);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(113, 153, 192, 0.4);
+    width: 100%;
+    cursor: pointer;
+}
+.fab-icon {
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.fab-texts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.fab-sub {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* Sensory Profile & Library */
+.sensory-tabs {
+    display: flex;
+    justify-content: center;
+    background: white;
+    padding: 10px 20px;
+    gap: 10px;
+    border-radius: 12px;
+    margin: 0 20px;
+    box-shadow: var(--shadow-soft);
+}
+.s-tab {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    background: none;
+    border: none;
+}
+.s-tab.active {
+    color: var(--azure-blue);
+    border-bottom: 2px solid var(--azure-blue);
+}
+
+.search-bar {
+    background: white;
+    border-radius: 20px;
+    padding: 12px 16px;
+    margin: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+}
+.search-bar input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+    font-family: var(--font-sans);
+}
+
+/* Library Cards with Images */
+.lib-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+}
+
+.lib-image {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    background: var(--bg-main);
+}
+
+.lib-content {
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Profile header specific */
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    right: 24px;
+    top: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+}
+.profile-avatar svg {
+    color: var(--azure-blue);
+}
+
+/* --- Mobile / PWA View --- */
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+        background: var(--bg-main);
+    }
+    
+    .android-device {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    /* Hide the fake status and gesture bars since the real phone provides them */
+    .status-bar, .gesture-bar {
+        display: none;
+    }
+}
